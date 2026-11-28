@@ -47,7 +47,8 @@ Aplicativo Android leve (cerca de 200 KB, sem bibliotecas externas) e feito para
 11. Backup (fazer backup direto na pasta Download, sem teclado, com data e hora
     no nome, e compartilhar; restaurar pelo arquivo ou tocando nele no Meus
     Arquivos; leva as configurações, o dicionário e os botões nomeados)
-12. Sobre (Verificar atualização e Diagnóstico)
+12. Como usar (explicação de todas as funções, em seções com títulos)
+13. Sobre (Verificar atualização e Diagnóstico)
 
 ## Vozes de todos os motores para outros aplicativos
 Aplicativos que deixam escolher a voz (por exemplo, o Ariadne GPS) veem, além

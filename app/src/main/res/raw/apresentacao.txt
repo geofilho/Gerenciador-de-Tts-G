@@ -54,7 +54,9 @@ TELA PRINCIPAL, NA ORDEM DA VARREDURA
 
 11. Backup: abre a escolha entre Fazer backup e Restaurar backup. Fazer backup salva direto na pasta Download, sem teclado, um arquivo com a data e a hora no nome, com todas as configurações, o dicionário e os botões nomeados, e pergunta se você quer compartilhar o arquivo. Restaurar backup pede o arquivo, confirma e troca tudo pelo que está no backup. Também dá para restaurar tocando no arquivo de backup no Meus Arquivos.
 
-12. Sobre: abre uma página com estas opções.
+12. Como usar: explica todas as funções do aplicativo, em seções com títulos, para pular de uma para outra pela navegação por títulos do leitor de tela.
+
+13. Sobre: abre uma página com estas opções.
 - Verificar atualização: procura versão nova. Se houver, mostra as novidades e pergunta se quer baixar e instalar. O botão também informa a versão instalada.
 - Diagnóstico: abre uma página com a chave para ativar o registro do que o leitor de tela envia ao motor, que vem desligada para não pesar, e os botões Ver relatório e Limpar relatório. O relatório traz os dados do aparelho, do sistema e das configurações, e pode ser copiado ou compartilhado, para ajudar a resolver problemas. Nessa página também fica o botão Compartilhar este aplicativo com amigos, que envia este texto.
 
