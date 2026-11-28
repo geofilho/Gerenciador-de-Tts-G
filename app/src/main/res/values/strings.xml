@@ -109,6 +109,7 @@ Os nomes ficam em Botões que você nomeou, separados por aplicativo, onde dá p
     <string name="named_edit">Editar nome</string>
     <string name="named_delete">Apagar nome</string>
     <string name="about">Sobre</string>
+    <string name="help">Como usar</string>
     <string name="backup">Backup</string>
     <string name="backup_button">Backup: fazer backup e restaurar backup das configurações, do dicionário e dos botões nomeados</string>
     <string name="backup_restore_confirm">As configurações, o dicionário e os nomes dos botões atuais serão substituídos pelos do backup. Continuar?</string>

@@ -1,0 +1,58 @@
+# Primeiros passos
+O Gerenciador de TTS G é um motor de voz. Ele recebe o texto do leitor de tela, aplica o dicionário e as suas regras de leitura e repassa tudo ao motor e à voz que você escolher.
+1. Na tela principal, escolha o motor de TTS, o idioma e a voz, e ajuste velocidade, tonalidade e volume.
+2. Toque em "Usar como motor de TTS do sistema" e, em "Mecanismo preferido", escolha Gerenciador de TTS G. O nome dessa opção pode mudar conforme o celular.
+Sem esse passo, o dicionário e as regras de leitura não valem no leitor de tela.
+
+# Tela principal
+Motor de TTS, Idioma e Voz: escolhem quem fala de verdade. Aparecem todos os motores instalados, como Google, Samsung, Vocalizer e RHVoice.
+Caixa de texto e Ouvir a voz: testam a voz com todos os ajustes do aplicativo.
+Velocidade, Tonalidade e Volume: barras de 0 a 100%, que andam de 1 em 1% ao deslizar para cima ou para baixo com o leitor de tela. Em 50%, velocidade e tonalidade ficam no normal do motor.
+
+# Dicionário
+Adicionar palavra: escreva a palavra e como ela deve ser falada. Aceita frases, símbolos e pontuação e não diferencia maiúsculas de minúsculas. Exemplo: vc vira você.
+Gerenciar dicionário: lista as palavras. Tocando numa delas, aparecem Editar e Remover. No fim da página ficam Exportar e Importar, para trocar dicionários com amigos.
+Também dá para importar tocando no arquivo do dicionário, por exemplo no Meus Arquivos, e escolhendo "Importar no Gerenciador de TTS G". A importação junta as palavras com as que você já tem.
+
+# Personalização de leitura
+Leitura de números: inteiro, um a um ou dois a dois. Exemplo com 2026: dois mil e vinte e seis; 2 0 2 6; ou 20 26.
+Velocidade dos números: os números podem sair numa velocidade diferente do resto do texto.
+Leitura de pontuação: nenhuma, algumas ou todas. A pontuação de dentro de um número, como em 1.250,99 ou 12:30, continua sendo lida como número.
+Escolher TTS para falar emojis: outro motor e outra voz só para os emojis. Na mesma página ficam a chave de agrupar repetidos (cinco corações viram "coração vermelho 5") e a chave de ignorar a palavra Emoji antes dos emojis.
+Ler automaticamente as sugestões do teclado: ao digitar e pausar, o Gerenciador fala a sugestão da barra de cima do teclado. A correção que o espaço coloca sai com a voz normal; as sugestões que só entram tocando saem com o tom mais agudo. Nunca lê campos de senha. Testado no Gboard, no Pixelboard e no Teclado Samsung.
+Botões sem etiqueta e Tradução de voz TTS: explicados a seguir.
+Essas funções do teclado e dos botões precisam do serviço "Gerenciador de TTS G: sugestões do teclado e botões sem etiqueta", na acessibilidade do Android. Ao ligar a chave, uma tela explica como ativar, inclusive como liberar a configuração restrita.
+
+# Botões sem etiqueta
+Falar o nome escondido: quando o leitor de tela fala Sem marcador ou só Botão, o Gerenciador procura o nome nos textos de dentro do botão, em dicas escondidas e no código interno do aplicativo, e fala o nome primeiro e o tipo depois, como "Pesquisar, Botão". Códigos falados em voz alta, como home_square_icon_live, viram nomes legíveis, como "ao vivo".
+Calar o Sem marcador das faixas vazias: cala as linhas finas, sem nada escrito, que só separam itens, como no widget da Agenda. O leitor de tela continua parando nelas, só que sem falar.
+Dar nome ao botão: quando o botão não tem nome nenhum, pare o leitor de tela nele e abra a janela Dar nome ao botão por uma destas formas: o botão Dar nome ao botão nas configurações rápidas; o atalho de acessibilidade do aparelho (botão de acessibilidade, teclas de volume ou, na Samsung, botão lateral com a tecla Diminuir volume); a ação do MacroDroid Iniciar atividade de aplicativo, com a entrada Dar_nome_ao_botao; ou voltando ao Gerenciador, onde o primeiro botão da página Botões sem etiqueta abre a janela direto. Escreva o nome e toque em Guardar.
+O nome vale para aquele aplicativo, aquela tela e aquele lugar, e também para o mesmo botão repetido em cada cartão de uma lista, como o carrinho de cada produto. Se o aplicativo mudar a tela numa atualização, pode ser preciso dar o nome de novo.
+Botões que você nomeou: lista por aplicativo. Em cada aplicativo, a ação Apagar todos os nomes deste aplicativo; em cada botão, Editar nome e Apagar nome, tocando ou pelas ações do leitor de tela.
+
+# Tradução de voz TTS
+Com a chave ligada, o que o leitor de tela falar em outro idioma é traduzido antes de ser falado. Idioma de origem: o padrão é Automático. Idioma de destino: o padrão é o idioma do aparelho.
+Primeiro vale o dicionário de tradução embutido, com cerca de 1.400 frases comuns de aplicativos, sem internet. Depois, o tradutor do próprio Android, se o aparelho oferecer, ou a internet. As traduções ficam guardadas e voltam na hora, mesmo sem internet.
+Com a tradução ligada, textos novos podem demorar um pouco mais. Use só quando precisar.
+
+# Saída de áudio do leitor de tela
+Com fone, caixa de som ou som do carro Bluetooth conectado, a chave "Manter o áudio do leitor de tela no telefone" faz a fala sair no alto-falante do telefone, enquanto músicas e vídeos continuam no Bluetooth. A chave só liga com Bluetooth conectado e desliga sozinha quando ele desconecta.
+
+# Vozes para outros aplicativos
+Aplicativos que deixam escolher a voz, como o Ariadne GPS, veem a voz padrão do Gerenciador e as vozes de todos os outros motores instalados, com o nome do motor e da voz. Escolhendo uma delas, a fala sai por aquela voz, mas com o dicionário e as regras do Gerenciador. O leitor de tela continua com a voz padrão.
+
+# Backup
+Fazer backup: salva na pasta Download, sem teclado, um arquivo com a data e a hora no nome, com todas as configurações, o dicionário e os botões nomeados. Depois pergunta se você quer compartilhar o arquivo.
+Restaurar backup: escolha o arquivo e confirme; tudo é trocado pelo que está no backup. Também dá para restaurar tocando no arquivo no Meus Arquivos.
+
+# Acesso rápido
+Atalhos do ícone: mantenha pressionado o ícone do Gerenciador e escolha Dicionário, Saída de áudio ou Tradução.
+Widgets e configurações rápidas: Dicionário, Saída de áudio e Tradução. Os de Tradução e Saída de áudio ligam e desligam com um toque e falam o novo estado. Nas configurações rápidas também há Dar nome ao botão.
+MacroDroid: ação Iniciar atividade de aplicativo, com as entradas Dicionario, Ligar_traducao, Desligar_traducao, Alternar_traducao, Ligar_saida_de_audio, Desligar_saida_de_audio, Alternar_saida_de_audio e Dar_nome_ao_botao.
+
+# Quando religar ou um motor falhar
+Antes de digitar a senha, depois de religar, a maioria dos motores não funciona. O Gerenciador fala com o motor padrão do aparelho e volta sozinho para a voz escolhida depois da senha. Se o motor escolhido falhar, a fala sai pelo motor reserva, para o celular não ficar mudo.
+
+# Sobre
+Verificar atualização: procura versão nova, mostra as novidades e, se você quiser, baixa e instala. O botão também diz a versão instalada.
+Diagnóstico: para ajudar a resolver problemas. Ligue o registro, use o celular até o problema acontecer, volte e toque em Ver relatório; dá para copiar ou compartilhar. Nessa página fica também Compartilhar este aplicativo com amigos.

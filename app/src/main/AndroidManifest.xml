@@ -116,6 +116,10 @@
             android:label="Dar nome ao botão"
             android:targetActivity=".NameButtonActivity" />
         <activity
+            android:name=".HelpActivity"
+            android:exported="false"
+            android:label="@string/help" />
+        <activity
             android:name=".AboutActivity"
             android:exported="false"
             android:label="@string/about" />
