@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Serviço só para o atalho de acessibilidade "Dar nome ao botão". Separado do serviço principal: no
+     Android 11+, um serviço com botão de acessibilidade só fica ligado se estiver num atalho. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeAnnouncement"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagRequestAccessibilityButton"
+    android:canRetrieveWindowContent="false"
+    android:description="@string/shortcut_service_desc"
+    android:isAccessibilityTool="true"
+    android:packageNames="br.com.geofilho.ttsg" />
