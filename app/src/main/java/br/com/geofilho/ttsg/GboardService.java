@@ -30,6 +30,18 @@ public class GboardService extends AccessibilityService {
     static final String GBOARD = "com.google.android.inputmethod.latin";
 
     private final Handler handler = new Handler(Looper.getMainLooper());
+    private android.os.HandlerThread inspectThread;
+    private Handler inspectHandler;
+
+    /** Linha de trabalho da procura do nome dos botões sem etiqueta. */
+    private Handler inspector() {
+        if (inspectHandler == null) {
+            inspectThread = new android.os.HandlerThread("botoes-sem-etiqueta");
+            inspectThread.start();
+            inspectHandler = new Handler(inspectThread.getLooper());
+        }
+        return inspectHandler;
+    }
     private TextToSpeech tts;
     private boolean ready;
 
@@ -137,7 +149,9 @@ public class GboardService extends AccessibilityService {
                         | AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED | AccessibilityEvent.TYPE_WINDOWS_CHANGED
                         | AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED;
                 // Foco sem atraso (o motor espera por ele). O teclado já agrupa as próprias mudanças.
-                info.notificationTimeout = unlabeled ? 0 : 80;
+                // Só os botões: foco sem atraso. Com o teclado também, os avisos de mudança de todos os
+                // aplicativos viriam sem parar; um atraso curto junta esses avisos sem atrasar muito o foco.
+                info.notificationTimeout = unlabeled ? (keyboard ? 30 : 0) : 80;
                 setServiceInfo(info);
             }
         } catch (Exception ignored) {
@@ -177,17 +191,29 @@ public class GboardService extends AccessibilityService {
                 if (app != null && app.toString().equals(keyboardPkg)) {
                     return; // teclas do teclado: o leitor de tela já fala
                 }
-                Unlabeled.focusStarted();
-                AccessibilityNodeInfo n = null;
+                final int gen = Unlabeled.focusStarted();
+                AccessibilityNodeInfo node = null;
                 try {
-                    n = event.getSource();
+                    node = event.getSource();
                 } catch (Exception ignored) {
                 }
-                try {
-                    Unlabeled.inspect(this, n, app);
-                } catch (Exception e) {
-                    Unlabeled.focusDone(false, null, "", "", "", "");
-                }
+                final AccessibilityNodeInfo n = node;
+                final CharSequence appName = app;
+                // Procura o nome numa linha separada: os avisos de foco e do teclado não ficam esperando
+                // as consultas ao aplicativo, e um foco antigo ainda na fila é pulado.
+                inspector().post(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (!Unlabeled.isCurrent(gen)) {
+                            return;
+                        }
+                        try {
+                            Unlabeled.inspect(GboardService.this, n, appName, gen);
+                        } catch (Exception e) {
+                            Unlabeled.focusDone(gen, false, null, "", "", "", "");
+                        }
+                    }
+                });
             }
             return;
         }
@@ -602,6 +628,9 @@ public class GboardService extends AccessibilityService {
         }
         if (prefsWatch != null) {
             Prefs.get(this).unregisterOnSharedPreferenceChangeListener(prefsWatch);
+        }
+        if (inspectThread != null) {
+            inspectThread.quit();
         }
         if (tts != null) {
             tts.shutdown();

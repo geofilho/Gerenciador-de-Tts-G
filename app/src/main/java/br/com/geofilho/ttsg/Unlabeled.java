@@ -62,8 +62,18 @@ final class Unlabeled {
     private static int focusCount;
     private static String lastFocusApp = "";
 
-    static void focusStarted() {
+    private static int focusGen;
+
+    /** O foco {@code gen} ainda é o atual? */
+    static boolean isCurrent(int gen) {
         synchronized (LOCK) {
+            return gen == focusGen;
+        }
+    }
+
+    static int focusStarted() {
+        synchronized (LOCK) {
+            focusGen++;
             focusCount++;
             LOCK.notifyAll(); // acorda a fala que espera por um foco novo
             focusAt = System.currentTimeMillis();
@@ -74,12 +84,16 @@ final class Unlabeled {
             source = "";
             code = "";
             pkg = "";
+            return focusGen;
         }
     }
 
     /** Chamado pelo serviço com o resultado da procura. */
-    static void focusDone(boolean noName, String found, String type, String from, String id, String app) {
+    static void focusDone(int gen, boolean noName, String found, String type, String from, String id, String app) {
         synchronized (LOCK) {
+            if (gen != focusGen) {
+                return; // resultado de um foco que já passou
+            }
             unnamed = noName;
             name = found;
             kind = type == null ? "" : type;
@@ -137,7 +151,7 @@ final class Unlabeled {
                 // A fala pode chegar antes do aviso de foco: espera um pouco por um foco novo. Só "Botão",
                 // "Ativado" e parecidos sem foco recente quase sempre são outra fala (uma chave que mudou):
                 // espera bem pouco, para não atrasar o leitor de tela.
-                long limit = !phrase && start - focusAt > 1500 ? 80 : 400;
+                long limit = !phrase && start - focusAt > 1500 ? 80 : 250;
                 // O último foco já tem um tempo: esta fala pode ser de um botão novo cujo aviso de foco
                 // ainda não chegou. Espera um instante por ele, para não falar o nome do botão anterior.
                 long seen = focusAt;
@@ -369,7 +383,15 @@ final class Unlabeled {
     // ---------- Procura do nome (roda no serviço) ----------
 
     /** Procura o nome do elemento focado e grava o resultado para o motor. */
-    static void inspect(Context c, AccessibilityNodeInfo n, CharSequence app) {
+    /** Foco que a procura em andamento está atendendo (a procura roda numa linha só). */
+    private static int workGen;
+
+    private static void focusDone(boolean noName, String found, String type, String from, String id, String app) {
+        focusDone(workGen, noName, found, type, from, id, app);
+    }
+
+    static void inspect(Context c, AccessibilityNodeInfo n, CharSequence app, int gen) {
+        workGen = gen;
         String appName = app != null ? app.toString() : "";
         synchronized (LOCK) {
             lastFocusApp = appName;
@@ -423,7 +445,9 @@ final class Unlabeled {
             return;
         }
         innerCode = null;
-        String inner = innerTexts(n);
+        // Área grande (mais de 300 dp de altura): o leitor de tela já lê o que está dentro, e percorrer
+        // tudo custaria muitas consultas ao aplicativo.
+        String inner = r.height() > 300 ? null : innerTexts(n);
         if (inner != null) {
             found(c, inner, type, "veio de dentro", id, appName, cls, where);
             return;
@@ -870,7 +894,7 @@ final class Unlabeled {
         }
         int visited = 0;
         int length = 0;
-        while (!queue.isEmpty() && visited < 60 && texts.size() < 3 && length < 120) {
+        while (!queue.isEmpty() && visited < 30 && texts.size() < 3 && length < 120) {
             AccessibilityNodeInfo n = queue.poll();
             visited++;
             if (!n.isVisibleToUser()) {

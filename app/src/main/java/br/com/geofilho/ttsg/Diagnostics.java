@@ -118,6 +118,8 @@ final class Diagnostics {
                         + new java.text.SimpleDateFormat("dd/MM HH:mm", Locale.ROOT).format(new java.util.Date(vu)))
                 .append('\n');
         sb.append("Teclado em uso: ").append(secure(c, "default_input_method")).append('\n');
+        sb.append("Ler sugestões do teclado: ").append(Prefs.gboardOn(Prefs.get(c)) ? "ligado" : "desligado")
+                .append('\n');
         sb.append("Botões sem etiqueta (falar o nome escondido): ")
                 .append(Prefs.unlabeledOn(Prefs.get(c)) ? "ligado" : "desligado").append('\n')
                 .append(Unlabeled.report(c));
