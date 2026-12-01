@@ -54,6 +54,15 @@ public class EmojiActivity extends Activity {
                 prefs.edit().putBoolean("drop_emoji_word", checked).apply();
             }
         });
+
+        Switch swAst = findViewById(R.id.switch_asterisks);
+        swAst.setChecked(Prefs.dropAsterisks(prefs));
+        swAst.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton b, boolean checked) {
+                prefs.edit().putBoolean("drop_asterisks", checked).apply();
+            }
+        });
     }
 
     @Override

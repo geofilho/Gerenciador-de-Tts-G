@@ -62,6 +62,7 @@
     <string name="gboard_restricted">Liberar configuração restrita, se o Android bloquear</string>
     <string name="gboard_done">Concluir</string>
     <string name="emoji_word_switch">Ignorar a palavra Emoji antes dos emojis (por exemplo, Emoji 😔 fala só o emoji)</string>
+    <string name="asterisks_switch">Ignorar asteriscos no texto (por exemplo, **Valor:** fala só Valor)</string>
     <string name="name_button_title">Dar nome ao botão</string>
     <string name="name_button_hint">Nome do botão</string>
     <string name="name_button_save">Guardar</string>

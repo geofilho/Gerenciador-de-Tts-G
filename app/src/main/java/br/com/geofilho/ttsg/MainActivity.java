@@ -36,6 +36,9 @@ public class MainActivity extends Activity {
                 if (Prefs.dropEmojiWord(p)) {
                     t = TextProcessor.dropEmojiWord(t);
                 }
+                if (Prefs.dropAsterisks(p)) {
+                    t = TextProcessor.dropAsterisks(t);
+                }
                 boolean sep = Prefs.separateNumbers(p);
                 return TextProcessor.merge(TextProcessor.process(t, Prefs.groupRepeats(p), Prefs.numberMode(p), sep,
                         Prefs.punctuationMode(p)), false, sep);

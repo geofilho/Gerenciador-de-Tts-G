@@ -179,6 +179,11 @@ final class Prefs {
         return p.getBoolean("drop_emoji_word", true);
     }
 
+    /** Ignorar asteriscos (como os de negrito e listas, "**Valor:**"): não são falados. */
+    static boolean dropAsterisks(SharedPreferences p) {
+        return p.getBoolean("drop_asterisks", true);
+    }
+
     static boolean groupRepeats(SharedPreferences p) {
         return p.getBoolean("group_repeats", true);
     }

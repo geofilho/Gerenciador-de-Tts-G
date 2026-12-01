@@ -27,7 +27,8 @@ Aplicativo Android leve (cerca de 200 KB, sem bibliotecas externas) e feito para
    Gerenciador de TTS G")
 8. Personalização de leitura (números inteiro, um a um ou dois a
    dois; velocidade dos números; pontuação nenhuma, algumas ou todas; voz para
-   emojis, com a opção de ignorar a palavra "Emoji" antes dos emojis; ler
+   emojis, com a opção de ignorar a palavra "Emoji" antes dos emojis e a de
+   ignorar asteriscos no texto, como os de negrito e listas; ler
    automaticamente as sugestões do teclado Gboard, testado no Gboard, no
    Pixelboard e no Teclado Samsung; Botões sem etiqueta; Tradução de voz TTS;
    caixa de texto e Ouvir a voz)

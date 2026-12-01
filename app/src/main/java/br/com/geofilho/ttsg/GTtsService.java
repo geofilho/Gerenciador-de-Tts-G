@@ -363,6 +363,9 @@ public class GTtsService extends TextToSpeechService {
         if (Prefs.dropEmojiWord(p)) {
             text = TextProcessor.dropEmojiWord(text);
         }
+        if (Prefs.dropAsterisks(p)) {
+            text = TextProcessor.dropAsterisks(text);
+        }
         boolean separateNumbers = Prefs.separateNumbers(p);
         List<TextProcessor.Segment> segments = TextProcessor.process(text, Prefs.groupRepeats(p),
                 Prefs.numberMode(p), separateNumbers, Prefs.punctuationMode(p));

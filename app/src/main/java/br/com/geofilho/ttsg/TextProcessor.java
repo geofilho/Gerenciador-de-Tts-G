@@ -453,6 +453,37 @@ final class TextProcessor {
         return out.toString();
     }
 
+    /**
+     * Tira os asteriscos do texto ("**Valor:** R$ 100" vira "Valor: R$ 100"), para não serem
+     * falados nem agrupados ("asterisco 2"). Um asterisco entre letras ou números
+     * ("2*3") vira espaço, para as palavras não grudarem.
+     */
+    static String dropAsterisks(String text) {
+        if (text == null || text.indexOf('*') < 0) {
+            return text;
+        }
+        StringBuilder out = new StringBuilder(text.length());
+        int n = text.length();
+        int i = 0;
+        while (i < n) {
+            if (text.charAt(i) != '*') {
+                out.append(text.charAt(i));
+                i++;
+                continue;
+            }
+            int j = i;
+            while (j < n && text.charAt(j) == '*') {
+                j++;
+            }
+            if (i > 0 && j < n && Character.isLetterOrDigit(text.charAt(i - 1))
+                    && Character.isLetterOrDigit(text.charAt(j))) {
+                out.append(' ');
+            }
+            i = j;
+        }
+        return out.toString();
+    }
+
     private static boolean isEmojiBase(int cp) {
         return (cp >= 0x1F000 && cp <= 0x1FAFF)
                 || (cp >= 0x2600 && cp <= 0x27BF)
