@@ -458,7 +458,13 @@ public class GboardService extends AccessibilityService {
         return TOOLBAR.contains(l) || l.startsWith("desfazer") || l.startsWith("undo")
                 // Imagens, figurinhas e GIFs sugeridos ("Imagem Não"): não são palavras para falar.
                 || l.startsWith("imagem") || l.startsWith("image") || l.startsWith("gif")
-                || l.startsWith("figurinha") || l.startsWith("adesivo") || l.startsWith("sticker");
+                || l.startsWith("figurinha") || l.startsWith("adesivo") || l.startsWith("sticker")
+                // Digitação por voz: botões e avisos do painel de voz do teclado ("Transcrever", "Ouvindo").
+                || l.startsWith("transcrev") || l.startsWith("transcrib") || l.startsWith("ouvindo")
+                || l.startsWith("fale agora") || l.startsWith("toque para falar") || l.startsWith("listening")
+                || l.startsWith("speak now") || l.startsWith("tap to speak") || l.startsWith("pausar")
+                || l.startsWith("parar") || l.startsWith("ditado") || l.startsWith("digitação por voz")
+                || l.startsWith("voice") || l.startsWith("microfone") || l.startsWith("mic");
     }
 
     private static int centerY(AccessibilityNodeInfo n) {
