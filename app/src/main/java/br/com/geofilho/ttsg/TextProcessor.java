@@ -454,9 +454,9 @@ final class TextProcessor {
     }
 
     /**
-     * Tira os asteriscos do texto ("**Valor:** R$ 100" vira "Valor: R$ 100"), para não serem
-     * falados nem agrupados ("asterisco 2"). Um asterisco entre letras ou números
-     * ("2*3") vira espaço, para as palavras não grudarem.
+     * Tira os asteriscos soltos e em pares do texto ("**Valor:** R$ 100" vira "Valor: R$ 100"),
+     * para não serem falados. Três ou mais seguidos ficam, e o agrupamento fala "asterisco 3".
+     * Um asterisco entre letras ou números ("2*3") vira espaço, para as palavras não grudarem.
      */
     static String dropAsterisks(String text) {
         if (text == null || text.indexOf('*') < 0) {
@@ -475,7 +475,9 @@ final class TextProcessor {
             while (j < n && text.charAt(j) == '*') {
                 j++;
             }
-            if (i > 0 && j < n && Character.isLetterOrDigit(text.charAt(i - 1))
+            if (j - i >= MIN_SYMBOL_REPEAT) {
+                out.append(text, i, j);
+            } else if (i > 0 && j < n && Character.isLetterOrDigit(text.charAt(i - 1))
                     && Character.isLetterOrDigit(text.charAt(j))) {
                 out.append(' ');
             }
